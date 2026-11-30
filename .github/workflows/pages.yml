@@ -1,4 +1,4 @@
-name: Deploy Lynxora to GitHub Pages
+name: Deploy Lynxora archive to GitHub Pages
 
 on:
   push:
@@ -25,10 +25,39 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
+      - name: Assemble static Lynxora site from Grok archive
+        run: |
+          mkdir -p dist
+          cp -R public/. dist/
+          node --input-type=module <<'NODE'
+          import { readFileSync, writeFileSync } from 'node:fs';
+          const body = readFileSync('src/lynxora/body.html', 'utf8');
+          const html = `<!doctype html>
+          <html lang="en">
+          <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <meta name="theme-color" content="#071326">
+            <meta name="description" content="Lynxora — digital asset markets and your account in one place.">
+            <title>Lynxora</title>
+            <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+            <link rel="preconnect" href="https://fonts.googleapis.com">
+            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+            <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+            <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+          </head>
+          <body>
+          ${body}
+          <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+          <script type="module" src="./lynxora.js?v=3"></script>
+          </body>
+          </html>`;
+          writeFileSync('dist/index.html', html);
+          NODE
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: dist
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
