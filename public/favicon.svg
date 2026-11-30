@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Linxora">
+  <rect width="32" height="32" rx="7" fill="#071326"/>
+  <path fill="#E8EEF6" d="M6.8 15.4 10 2.8 14.2 11.4 16 12.8 17.8 11.4 22 2.8 25.2 15.4C25.6 23.6 21.6 27.6 16 27.6S6.4 23.6 6.8 15.4z"/>
+  <ellipse cx="12.35" cy="18.15" rx="1.85" ry="2.15" fill="#071326"/>
+  <ellipse cx="19.65" cy="18.15" rx="1.85" ry="2.15" fill="#071326"/>
+  <circle cx="12.9" cy="17.45" r="0.58" fill="#74d5ff"/>
+  <circle cx="20.2" cy="17.45" r="0.58" fill="#74d5ff"/>
+  <path fill="#d5b779" d="M16 20.4 14.2 22.45h3.6z"/>
+</svg>
